@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { deleteEvent, listAllEvents } from "@/lib/events.functions";
 import { Pencil, Plus, Trash2 } from "lucide-react";
 
-export const Route = createFileRoute("/_authenticated/admin/events")({
+export const Route = createFileRoute("/_authenticated/admin/events/")({
   component: EventsList,
 });
 

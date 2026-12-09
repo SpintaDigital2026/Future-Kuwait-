@@ -164,6 +164,14 @@ export const bootstrapFirstAdmin = createServerFn({ method: "POST" })
     if (countErr) throw new Error(countErr.message);
     if ((count ?? 0) > 0) throw new Error("An admin already exists. Ask an existing admin to invite you.");
 
+    const { data: invite, error: inviteErr } = await supabaseAdmin
+      .from("admin_invites")
+      .select("id")
+      .ilike("email", data.email.trim())
+      .maybeSingle();
+    if (inviteErr) throw new Error(inviteErr.message);
+    if (!invite) throw new Error("This email is not pre-authorized to become the first admin.");
+
     const { data: created, error: createErr } = await supabaseAdmin.auth.admin.createUser({
       email: data.email,
       password: data.password,

@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { listPublishedBlogs } from "@/lib/blogs.functions";
 import blogsAsset from "@/assets/client-2026/blogs.jpg.asset.json";
 
-export const Route = createFileRoute("/resources/blogs")({
+export const Route = createFileRoute("/resources/blogs/")({
   head: () => ({
     meta: [
       { title: "Blogs — FCC" },

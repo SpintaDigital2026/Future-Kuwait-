@@ -15,13 +15,10 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ResourcesWhitePapersRouteImport } from './routes/resources.white-papers'
-import { Route as ResourcesGlossaryRouteImport } from './routes/resources.glossary'
-import { Route as ResourcesEventsWebinarsRouteImport } from './routes/resources.events-webinars'
 import { Route as ResourcesCaseStudiesRouteImport } from './routes/resources.case-studies'
-import { Route as ResourcesBlogsRouteImport } from './routes/resources.blogs'
 import { Route as MicrosoftPowerBiRouteImport } from './routes/microsoft.power-bi'
 import { Route as MicrosoftPowerAppsRouteImport } from './routes/microsoft.power-apps'
+import { Route as MicrosoftMicrosoft365RouteImport } from './routes/microsoft.microsoft-365'
 import { Route as MicrosoftD365FoRouteImport } from './routes/microsoft.d365-fo'
 import { Route as MicrosoftD365CrmRouteImport } from './routes/microsoft.d365-crm'
 import { Route as MicrosoftD365BcRouteImport } from './routes/microsoft.d365-bc'
@@ -35,19 +32,23 @@ import { Route as CustomerExperienceView360RouteImport } from './routes/customer
 import { Route as AiProvakilRouteImport } from './routes/ai.provakil'
 import { Route as AiDuneDynamicsRouteImport } from './routes/ai.dune-dynamics'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as ResourcesWhitePapersIndexRouteImport } from './routes/resources.white-papers.index'
+import { Route as ResourcesGlossaryIndexRouteImport } from './routes/resources.glossary.index'
+import { Route as ResourcesEventsWebinarsIndexRouteImport } from './routes/resources.events-webinars.index'
+import { Route as ResourcesBlogsIndexRouteImport } from './routes/resources.blogs.index'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as ResourcesWhitePapersSlugRouteImport } from './routes/resources.white-papers.$slug'
 import { Route as ResourcesGlossarySlugRouteImport } from './routes/resources.glossary.$slug'
 import { Route as ResourcesEventsWebinarsSlugRouteImport } from './routes/resources.events-webinars.$slug'
 import { Route as ResourcesCaseStudiesSlugRouteImport } from './routes/resources.case-studies.$slug'
 import { Route as ResourcesBlogsSlugRouteImport } from './routes/resources.blogs.$slug'
-import { Route as AuthenticatedAdminWhitePapersRouteImport } from './routes/_authenticated/admin.white-papers'
 import { Route as AuthenticatedAdminUsersRouteImport } from './routes/_authenticated/admin.users'
-import { Route as AuthenticatedAdminGlossaryRouteImport } from './routes/_authenticated/admin.glossary'
-import { Route as AuthenticatedAdminEventsRouteImport } from './routes/_authenticated/admin.events'
 import { Route as AuthenticatedAdminEnquiriesRouteImport } from './routes/_authenticated/admin.enquiries'
-import { Route as AuthenticatedAdminCaseStudiesRouteImport } from './routes/_authenticated/admin.case-studies'
-import { Route as AuthenticatedAdminBlogsRouteImport } from './routes/_authenticated/admin.blogs'
+import { Route as AuthenticatedAdminWhitePapersIndexRouteImport } from './routes/_authenticated/admin.white-papers.index'
+import { Route as AuthenticatedAdminGlossaryIndexRouteImport } from './routes/_authenticated/admin.glossary.index'
+import { Route as AuthenticatedAdminEventsIndexRouteImport } from './routes/_authenticated/admin.events.index'
+import { Route as AuthenticatedAdminCaseStudiesIndexRouteImport } from './routes/_authenticated/admin.case-studies.index'
+import { Route as AuthenticatedAdminBlogsIndexRouteImport } from './routes/_authenticated/admin.blogs.index'
 import { Route as AuthenticatedAdminWhitePapersNewRouteImport } from './routes/_authenticated/admin.white-papers.new'
 import { Route as AuthenticatedAdminWhitePapersIdRouteImport } from './routes/_authenticated/admin.white-papers.$id'
 import { Route as AuthenticatedAdminGlossaryNewRouteImport } from './routes/_authenticated/admin.glossary.new'
@@ -88,29 +89,9 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ResourcesWhitePapersRoute = ResourcesWhitePapersRouteImport.update({
-  id: '/resources/white-papers',
-  path: '/resources/white-papers',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ResourcesGlossaryRoute = ResourcesGlossaryRouteImport.update({
-  id: '/resources/glossary',
-  path: '/resources/glossary',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ResourcesEventsWebinarsRoute = ResourcesEventsWebinarsRouteImport.update({
-  id: '/resources/events-webinars',
-  path: '/resources/events-webinars',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ResourcesCaseStudiesRoute = ResourcesCaseStudiesRouteImport.update({
   id: '/resources/case-studies',
   path: '/resources/case-studies',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ResourcesBlogsRoute = ResourcesBlogsRouteImport.update({
-  id: '/resources/blogs',
-  path: '/resources/blogs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MicrosoftPowerBiRoute = MicrosoftPowerBiRouteImport.update({
@@ -121,6 +102,11 @@ const MicrosoftPowerBiRoute = MicrosoftPowerBiRouteImport.update({
 const MicrosoftPowerAppsRoute = MicrosoftPowerAppsRouteImport.update({
   id: '/microsoft/power-apps',
   path: '/microsoft/power-apps',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MicrosoftMicrosoft365Route = MicrosoftMicrosoft365RouteImport.update({
+  id: '/microsoft/microsoft-365',
+  path: '/microsoft/microsoft-365',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MicrosoftD365FoRoute = MicrosoftD365FoRouteImport.update({
@@ -191,6 +177,28 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ResourcesWhitePapersIndexRoute =
+  ResourcesWhitePapersIndexRouteImport.update({
+    id: '/resources/white-papers/',
+    path: '/resources/white-papers/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesGlossaryIndexRoute = ResourcesGlossaryIndexRouteImport.update({
+  id: '/resources/glossary/',
+  path: '/resources/glossary/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesEventsWebinarsIndexRoute =
+  ResourcesEventsWebinarsIndexRouteImport.update({
+    id: '/resources/events-webinars/',
+    path: '/resources/events-webinars/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesBlogsIndexRoute = ResourcesBlogsIndexRouteImport.update({
+  id: '/resources/blogs/',
+  path: '/resources/blogs/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -198,20 +206,20 @@ const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
 } as any)
 const ResourcesWhitePapersSlugRoute =
   ResourcesWhitePapersSlugRouteImport.update({
-    id: '/$slug',
-    path: '/$slug',
-    getParentRoute: () => ResourcesWhitePapersRoute,
+    id: '/resources/white-papers/$slug',
+    path: '/resources/white-papers/$slug',
+    getParentRoute: () => rootRouteImport,
   } as any)
 const ResourcesGlossarySlugRoute = ResourcesGlossarySlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => ResourcesGlossaryRoute,
+  id: '/resources/glossary/$slug',
+  path: '/resources/glossary/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ResourcesEventsWebinarsSlugRoute =
   ResourcesEventsWebinarsSlugRouteImport.update({
-    id: '/$slug',
-    path: '/$slug',
-    getParentRoute: () => ResourcesEventsWebinarsRoute,
+    id: '/resources/events-webinars/$slug',
+    path: '/resources/events-webinars/$slug',
+    getParentRoute: () => rootRouteImport,
   } as any)
 const ResourcesCaseStudiesSlugRoute =
   ResourcesCaseStudiesSlugRouteImport.update({
@@ -220,109 +228,110 @@ const ResourcesCaseStudiesSlugRoute =
     getParentRoute: () => ResourcesCaseStudiesRoute,
   } as any)
 const ResourcesBlogsSlugRoute = ResourcesBlogsSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => ResourcesBlogsRoute,
+  id: '/resources/blogs/$slug',
+  path: '/resources/blogs/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedAdminWhitePapersRoute =
-  AuthenticatedAdminWhitePapersRouteImport.update({
-    id: '/white-papers',
-    path: '/white-papers',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
 const AuthenticatedAdminUsersRoute = AuthenticatedAdminUsersRouteImport.update({
   id: '/users',
   path: '/users',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
-const AuthenticatedAdminGlossaryRoute =
-  AuthenticatedAdminGlossaryRouteImport.update({
-    id: '/glossary',
-    path: '/glossary',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminEventsRoute =
-  AuthenticatedAdminEventsRouteImport.update({
-    id: '/events',
-    path: '/events',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
 const AuthenticatedAdminEnquiriesRoute =
   AuthenticatedAdminEnquiriesRouteImport.update({
     id: '/enquiries',
     path: '/enquiries',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
-const AuthenticatedAdminCaseStudiesRoute =
-  AuthenticatedAdminCaseStudiesRouteImport.update({
-    id: '/case-studies',
-    path: '/case-studies',
+const AuthenticatedAdminWhitePapersIndexRoute =
+  AuthenticatedAdminWhitePapersIndexRouteImport.update({
+    id: '/white-papers/',
+    path: '/white-papers/',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
-const AuthenticatedAdminBlogsRoute = AuthenticatedAdminBlogsRouteImport.update({
-  id: '/blogs',
-  path: '/blogs',
-  getParentRoute: () => AuthenticatedAdminRoute,
-} as any)
+const AuthenticatedAdminGlossaryIndexRoute =
+  AuthenticatedAdminGlossaryIndexRouteImport.update({
+    id: '/glossary/',
+    path: '/glossary/',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminEventsIndexRoute =
+  AuthenticatedAdminEventsIndexRouteImport.update({
+    id: '/events/',
+    path: '/events/',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminCaseStudiesIndexRoute =
+  AuthenticatedAdminCaseStudiesIndexRouteImport.update({
+    id: '/case-studies/',
+    path: '/case-studies/',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminBlogsIndexRoute =
+  AuthenticatedAdminBlogsIndexRouteImport.update({
+    id: '/blogs/',
+    path: '/blogs/',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminWhitePapersNewRoute =
   AuthenticatedAdminWhitePapersNewRouteImport.update({
-    id: '/new',
-    path: '/new',
-    getParentRoute: () => AuthenticatedAdminWhitePapersRoute,
+    id: '/white-papers/new',
+    path: '/white-papers/new',
+    getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminWhitePapersIdRoute =
   AuthenticatedAdminWhitePapersIdRouteImport.update({
-    id: '/$id',
-    path: '/$id',
-    getParentRoute: () => AuthenticatedAdminWhitePapersRoute,
+    id: '/white-papers/$id',
+    path: '/white-papers/$id',
+    getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminGlossaryNewRoute =
   AuthenticatedAdminGlossaryNewRouteImport.update({
-    id: '/new',
-    path: '/new',
-    getParentRoute: () => AuthenticatedAdminGlossaryRoute,
+    id: '/glossary/new',
+    path: '/glossary/new',
+    getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminGlossaryIdRoute =
   AuthenticatedAdminGlossaryIdRouteImport.update({
-    id: '/$id',
-    path: '/$id',
-    getParentRoute: () => AuthenticatedAdminGlossaryRoute,
+    id: '/glossary/$id',
+    path: '/glossary/$id',
+    getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminEventsNewRoute =
   AuthenticatedAdminEventsNewRouteImport.update({
-    id: '/new',
-    path: '/new',
-    getParentRoute: () => AuthenticatedAdminEventsRoute,
+    id: '/events/new',
+    path: '/events/new',
+    getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminEventsIdRoute =
   AuthenticatedAdminEventsIdRouteImport.update({
-    id: '/$id',
-    path: '/$id',
-    getParentRoute: () => AuthenticatedAdminEventsRoute,
+    id: '/events/$id',
+    path: '/events/$id',
+    getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminCaseStudiesNewRoute =
   AuthenticatedAdminCaseStudiesNewRouteImport.update({
-    id: '/new',
-    path: '/new',
-    getParentRoute: () => AuthenticatedAdminCaseStudiesRoute,
+    id: '/case-studies/new',
+    path: '/case-studies/new',
+    getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminCaseStudiesIdRoute =
   AuthenticatedAdminCaseStudiesIdRouteImport.update({
-    id: '/$id',
-    path: '/$id',
-    getParentRoute: () => AuthenticatedAdminCaseStudiesRoute,
+    id: '/case-studies/$id',
+    path: '/case-studies/$id',
+    getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminBlogsNewRoute =
   AuthenticatedAdminBlogsNewRouteImport.update({
-    id: '/new',
-    path: '/new',
-    getParentRoute: () => AuthenticatedAdminBlogsRoute,
+    id: '/blogs/new',
+    path: '/blogs/new',
+    getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminBlogsIdRoute =
   AuthenticatedAdminBlogsIdRouteImport.update({
-    id: '/$id',
-    path: '/$id',
-    getParentRoute: () => AuthenticatedAdminBlogsRoute,
+    id: '/blogs/$id',
+    path: '/blogs/$id',
+    getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -344,26 +353,22 @@ export interface FileRoutesByFullPath {
   '/microsoft/d365-bc': typeof MicrosoftD365BcRoute
   '/microsoft/d365-crm': typeof MicrosoftD365CrmRoute
   '/microsoft/d365-fo': typeof MicrosoftD365FoRoute
+  '/microsoft/microsoft-365': typeof MicrosoftMicrosoft365Route
   '/microsoft/power-apps': typeof MicrosoftPowerAppsRoute
   '/microsoft/power-bi': typeof MicrosoftPowerBiRoute
-  '/resources/blogs': typeof ResourcesBlogsRouteWithChildren
   '/resources/case-studies': typeof ResourcesCaseStudiesRouteWithChildren
-  '/resources/events-webinars': typeof ResourcesEventsWebinarsRouteWithChildren
-  '/resources/glossary': typeof ResourcesGlossaryRouteWithChildren
-  '/resources/white-papers': typeof ResourcesWhitePapersRouteWithChildren
-  '/admin/blogs': typeof AuthenticatedAdminBlogsRouteWithChildren
-  '/admin/case-studies': typeof AuthenticatedAdminCaseStudiesRouteWithChildren
   '/admin/enquiries': typeof AuthenticatedAdminEnquiriesRoute
-  '/admin/events': typeof AuthenticatedAdminEventsRouteWithChildren
-  '/admin/glossary': typeof AuthenticatedAdminGlossaryRouteWithChildren
   '/admin/users': typeof AuthenticatedAdminUsersRoute
-  '/admin/white-papers': typeof AuthenticatedAdminWhitePapersRouteWithChildren
   '/resources/blogs/$slug': typeof ResourcesBlogsSlugRoute
   '/resources/case-studies/$slug': typeof ResourcesCaseStudiesSlugRoute
   '/resources/events-webinars/$slug': typeof ResourcesEventsWebinarsSlugRoute
   '/resources/glossary/$slug': typeof ResourcesGlossarySlugRoute
   '/resources/white-papers/$slug': typeof ResourcesWhitePapersSlugRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
+  '/resources/blogs/': typeof ResourcesBlogsIndexRoute
+  '/resources/events-webinars/': typeof ResourcesEventsWebinarsIndexRoute
+  '/resources/glossary/': typeof ResourcesGlossaryIndexRoute
+  '/resources/white-papers/': typeof ResourcesWhitePapersIndexRoute
   '/admin/blogs/$id': typeof AuthenticatedAdminBlogsIdRoute
   '/admin/blogs/new': typeof AuthenticatedAdminBlogsNewRoute
   '/admin/case-studies/$id': typeof AuthenticatedAdminCaseStudiesIdRoute
@@ -374,6 +379,11 @@ export interface FileRoutesByFullPath {
   '/admin/glossary/new': typeof AuthenticatedAdminGlossaryNewRoute
   '/admin/white-papers/$id': typeof AuthenticatedAdminWhitePapersIdRoute
   '/admin/white-papers/new': typeof AuthenticatedAdminWhitePapersNewRoute
+  '/admin/blogs/': typeof AuthenticatedAdminBlogsIndexRoute
+  '/admin/case-studies/': typeof AuthenticatedAdminCaseStudiesIndexRoute
+  '/admin/events/': typeof AuthenticatedAdminEventsIndexRoute
+  '/admin/glossary/': typeof AuthenticatedAdminGlossaryIndexRoute
+  '/admin/white-papers/': typeof AuthenticatedAdminWhitePapersIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -393,26 +403,22 @@ export interface FileRoutesByTo {
   '/microsoft/d365-bc': typeof MicrosoftD365BcRoute
   '/microsoft/d365-crm': typeof MicrosoftD365CrmRoute
   '/microsoft/d365-fo': typeof MicrosoftD365FoRoute
+  '/microsoft/microsoft-365': typeof MicrosoftMicrosoft365Route
   '/microsoft/power-apps': typeof MicrosoftPowerAppsRoute
   '/microsoft/power-bi': typeof MicrosoftPowerBiRoute
-  '/resources/blogs': typeof ResourcesBlogsRouteWithChildren
   '/resources/case-studies': typeof ResourcesCaseStudiesRouteWithChildren
-  '/resources/events-webinars': typeof ResourcesEventsWebinarsRouteWithChildren
-  '/resources/glossary': typeof ResourcesGlossaryRouteWithChildren
-  '/resources/white-papers': typeof ResourcesWhitePapersRouteWithChildren
-  '/admin/blogs': typeof AuthenticatedAdminBlogsRouteWithChildren
-  '/admin/case-studies': typeof AuthenticatedAdminCaseStudiesRouteWithChildren
   '/admin/enquiries': typeof AuthenticatedAdminEnquiriesRoute
-  '/admin/events': typeof AuthenticatedAdminEventsRouteWithChildren
-  '/admin/glossary': typeof AuthenticatedAdminGlossaryRouteWithChildren
   '/admin/users': typeof AuthenticatedAdminUsersRoute
-  '/admin/white-papers': typeof AuthenticatedAdminWhitePapersRouteWithChildren
   '/resources/blogs/$slug': typeof ResourcesBlogsSlugRoute
   '/resources/case-studies/$slug': typeof ResourcesCaseStudiesSlugRoute
   '/resources/events-webinars/$slug': typeof ResourcesEventsWebinarsSlugRoute
   '/resources/glossary/$slug': typeof ResourcesGlossarySlugRoute
   '/resources/white-papers/$slug': typeof ResourcesWhitePapersSlugRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
+  '/resources/blogs': typeof ResourcesBlogsIndexRoute
+  '/resources/events-webinars': typeof ResourcesEventsWebinarsIndexRoute
+  '/resources/glossary': typeof ResourcesGlossaryIndexRoute
+  '/resources/white-papers': typeof ResourcesWhitePapersIndexRoute
   '/admin/blogs/$id': typeof AuthenticatedAdminBlogsIdRoute
   '/admin/blogs/new': typeof AuthenticatedAdminBlogsNewRoute
   '/admin/case-studies/$id': typeof AuthenticatedAdminCaseStudiesIdRoute
@@ -423,6 +429,11 @@ export interface FileRoutesByTo {
   '/admin/glossary/new': typeof AuthenticatedAdminGlossaryNewRoute
   '/admin/white-papers/$id': typeof AuthenticatedAdminWhitePapersIdRoute
   '/admin/white-papers/new': typeof AuthenticatedAdminWhitePapersNewRoute
+  '/admin/blogs': typeof AuthenticatedAdminBlogsIndexRoute
+  '/admin/case-studies': typeof AuthenticatedAdminCaseStudiesIndexRoute
+  '/admin/events': typeof AuthenticatedAdminEventsIndexRoute
+  '/admin/glossary': typeof AuthenticatedAdminGlossaryIndexRoute
+  '/admin/white-papers': typeof AuthenticatedAdminWhitePapersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -445,26 +456,22 @@ export interface FileRoutesById {
   '/microsoft/d365-bc': typeof MicrosoftD365BcRoute
   '/microsoft/d365-crm': typeof MicrosoftD365CrmRoute
   '/microsoft/d365-fo': typeof MicrosoftD365FoRoute
+  '/microsoft/microsoft-365': typeof MicrosoftMicrosoft365Route
   '/microsoft/power-apps': typeof MicrosoftPowerAppsRoute
   '/microsoft/power-bi': typeof MicrosoftPowerBiRoute
-  '/resources/blogs': typeof ResourcesBlogsRouteWithChildren
   '/resources/case-studies': typeof ResourcesCaseStudiesRouteWithChildren
-  '/resources/events-webinars': typeof ResourcesEventsWebinarsRouteWithChildren
-  '/resources/glossary': typeof ResourcesGlossaryRouteWithChildren
-  '/resources/white-papers': typeof ResourcesWhitePapersRouteWithChildren
-  '/_authenticated/admin/blogs': typeof AuthenticatedAdminBlogsRouteWithChildren
-  '/_authenticated/admin/case-studies': typeof AuthenticatedAdminCaseStudiesRouteWithChildren
   '/_authenticated/admin/enquiries': typeof AuthenticatedAdminEnquiriesRoute
-  '/_authenticated/admin/events': typeof AuthenticatedAdminEventsRouteWithChildren
-  '/_authenticated/admin/glossary': typeof AuthenticatedAdminGlossaryRouteWithChildren
   '/_authenticated/admin/users': typeof AuthenticatedAdminUsersRoute
-  '/_authenticated/admin/white-papers': typeof AuthenticatedAdminWhitePapersRouteWithChildren
   '/resources/blogs/$slug': typeof ResourcesBlogsSlugRoute
   '/resources/case-studies/$slug': typeof ResourcesCaseStudiesSlugRoute
   '/resources/events-webinars/$slug': typeof ResourcesEventsWebinarsSlugRoute
   '/resources/glossary/$slug': typeof ResourcesGlossarySlugRoute
   '/resources/white-papers/$slug': typeof ResourcesWhitePapersSlugRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
+  '/resources/blogs/': typeof ResourcesBlogsIndexRoute
+  '/resources/events-webinars/': typeof ResourcesEventsWebinarsIndexRoute
+  '/resources/glossary/': typeof ResourcesGlossaryIndexRoute
+  '/resources/white-papers/': typeof ResourcesWhitePapersIndexRoute
   '/_authenticated/admin/blogs/$id': typeof AuthenticatedAdminBlogsIdRoute
   '/_authenticated/admin/blogs/new': typeof AuthenticatedAdminBlogsNewRoute
   '/_authenticated/admin/case-studies/$id': typeof AuthenticatedAdminCaseStudiesIdRoute
@@ -475,6 +482,11 @@ export interface FileRoutesById {
   '/_authenticated/admin/glossary/new': typeof AuthenticatedAdminGlossaryNewRoute
   '/_authenticated/admin/white-papers/$id': typeof AuthenticatedAdminWhitePapersIdRoute
   '/_authenticated/admin/white-papers/new': typeof AuthenticatedAdminWhitePapersNewRoute
+  '/_authenticated/admin/blogs/': typeof AuthenticatedAdminBlogsIndexRoute
+  '/_authenticated/admin/case-studies/': typeof AuthenticatedAdminCaseStudiesIndexRoute
+  '/_authenticated/admin/events/': typeof AuthenticatedAdminEventsIndexRoute
+  '/_authenticated/admin/glossary/': typeof AuthenticatedAdminGlossaryIndexRoute
+  '/_authenticated/admin/white-papers/': typeof AuthenticatedAdminWhitePapersIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -497,26 +509,22 @@ export interface FileRouteTypes {
     | '/microsoft/d365-bc'
     | '/microsoft/d365-crm'
     | '/microsoft/d365-fo'
+    | '/microsoft/microsoft-365'
     | '/microsoft/power-apps'
     | '/microsoft/power-bi'
-    | '/resources/blogs'
     | '/resources/case-studies'
-    | '/resources/events-webinars'
-    | '/resources/glossary'
-    | '/resources/white-papers'
-    | '/admin/blogs'
-    | '/admin/case-studies'
     | '/admin/enquiries'
-    | '/admin/events'
-    | '/admin/glossary'
     | '/admin/users'
-    | '/admin/white-papers'
     | '/resources/blogs/$slug'
     | '/resources/case-studies/$slug'
     | '/resources/events-webinars/$slug'
     | '/resources/glossary/$slug'
     | '/resources/white-papers/$slug'
     | '/admin/'
+    | '/resources/blogs/'
+    | '/resources/events-webinars/'
+    | '/resources/glossary/'
+    | '/resources/white-papers/'
     | '/admin/blogs/$id'
     | '/admin/blogs/new'
     | '/admin/case-studies/$id'
@@ -527,6 +535,11 @@ export interface FileRouteTypes {
     | '/admin/glossary/new'
     | '/admin/white-papers/$id'
     | '/admin/white-papers/new'
+    | '/admin/blogs/'
+    | '/admin/case-studies/'
+    | '/admin/events/'
+    | '/admin/glossary/'
+    | '/admin/white-papers/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -546,26 +559,22 @@ export interface FileRouteTypes {
     | '/microsoft/d365-bc'
     | '/microsoft/d365-crm'
     | '/microsoft/d365-fo'
+    | '/microsoft/microsoft-365'
     | '/microsoft/power-apps'
     | '/microsoft/power-bi'
-    | '/resources/blogs'
     | '/resources/case-studies'
-    | '/resources/events-webinars'
-    | '/resources/glossary'
-    | '/resources/white-papers'
-    | '/admin/blogs'
-    | '/admin/case-studies'
     | '/admin/enquiries'
-    | '/admin/events'
-    | '/admin/glossary'
     | '/admin/users'
-    | '/admin/white-papers'
     | '/resources/blogs/$slug'
     | '/resources/case-studies/$slug'
     | '/resources/events-webinars/$slug'
     | '/resources/glossary/$slug'
     | '/resources/white-papers/$slug'
     | '/admin'
+    | '/resources/blogs'
+    | '/resources/events-webinars'
+    | '/resources/glossary'
+    | '/resources/white-papers'
     | '/admin/blogs/$id'
     | '/admin/blogs/new'
     | '/admin/case-studies/$id'
@@ -576,6 +585,11 @@ export interface FileRouteTypes {
     | '/admin/glossary/new'
     | '/admin/white-papers/$id'
     | '/admin/white-papers/new'
+    | '/admin/blogs'
+    | '/admin/case-studies'
+    | '/admin/events'
+    | '/admin/glossary'
+    | '/admin/white-papers'
   id:
     | '__root__'
     | '/'
@@ -597,26 +611,22 @@ export interface FileRouteTypes {
     | '/microsoft/d365-bc'
     | '/microsoft/d365-crm'
     | '/microsoft/d365-fo'
+    | '/microsoft/microsoft-365'
     | '/microsoft/power-apps'
     | '/microsoft/power-bi'
-    | '/resources/blogs'
     | '/resources/case-studies'
-    | '/resources/events-webinars'
-    | '/resources/glossary'
-    | '/resources/white-papers'
-    | '/_authenticated/admin/blogs'
-    | '/_authenticated/admin/case-studies'
     | '/_authenticated/admin/enquiries'
-    | '/_authenticated/admin/events'
-    | '/_authenticated/admin/glossary'
     | '/_authenticated/admin/users'
-    | '/_authenticated/admin/white-papers'
     | '/resources/blogs/$slug'
     | '/resources/case-studies/$slug'
     | '/resources/events-webinars/$slug'
     | '/resources/glossary/$slug'
     | '/resources/white-papers/$slug'
     | '/_authenticated/admin/'
+    | '/resources/blogs/'
+    | '/resources/events-webinars/'
+    | '/resources/glossary/'
+    | '/resources/white-papers/'
     | '/_authenticated/admin/blogs/$id'
     | '/_authenticated/admin/blogs/new'
     | '/_authenticated/admin/case-studies/$id'
@@ -627,6 +637,11 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/glossary/new'
     | '/_authenticated/admin/white-papers/$id'
     | '/_authenticated/admin/white-papers/new'
+    | '/_authenticated/admin/blogs/'
+    | '/_authenticated/admin/case-studies/'
+    | '/_authenticated/admin/events/'
+    | '/_authenticated/admin/glossary/'
+    | '/_authenticated/admin/white-papers/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -648,13 +663,18 @@ export interface RootRouteChildren {
   MicrosoftD365BcRoute: typeof MicrosoftD365BcRoute
   MicrosoftD365CrmRoute: typeof MicrosoftD365CrmRoute
   MicrosoftD365FoRoute: typeof MicrosoftD365FoRoute
+  MicrosoftMicrosoft365Route: typeof MicrosoftMicrosoft365Route
   MicrosoftPowerAppsRoute: typeof MicrosoftPowerAppsRoute
   MicrosoftPowerBiRoute: typeof MicrosoftPowerBiRoute
-  ResourcesBlogsRoute: typeof ResourcesBlogsRouteWithChildren
   ResourcesCaseStudiesRoute: typeof ResourcesCaseStudiesRouteWithChildren
-  ResourcesEventsWebinarsRoute: typeof ResourcesEventsWebinarsRouteWithChildren
-  ResourcesGlossaryRoute: typeof ResourcesGlossaryRouteWithChildren
-  ResourcesWhitePapersRoute: typeof ResourcesWhitePapersRouteWithChildren
+  ResourcesBlogsSlugRoute: typeof ResourcesBlogsSlugRoute
+  ResourcesEventsWebinarsSlugRoute: typeof ResourcesEventsWebinarsSlugRoute
+  ResourcesGlossarySlugRoute: typeof ResourcesGlossarySlugRoute
+  ResourcesWhitePapersSlugRoute: typeof ResourcesWhitePapersSlugRoute
+  ResourcesBlogsIndexRoute: typeof ResourcesBlogsIndexRoute
+  ResourcesEventsWebinarsIndexRoute: typeof ResourcesEventsWebinarsIndexRoute
+  ResourcesGlossaryIndexRoute: typeof ResourcesGlossaryIndexRoute
+  ResourcesWhitePapersIndexRoute: typeof ResourcesWhitePapersIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -701,39 +721,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/resources/white-papers': {
-      id: '/resources/white-papers'
-      path: '/resources/white-papers'
-      fullPath: '/resources/white-papers'
-      preLoaderRoute: typeof ResourcesWhitePapersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/resources/glossary': {
-      id: '/resources/glossary'
-      path: '/resources/glossary'
-      fullPath: '/resources/glossary'
-      preLoaderRoute: typeof ResourcesGlossaryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/resources/events-webinars': {
-      id: '/resources/events-webinars'
-      path: '/resources/events-webinars'
-      fullPath: '/resources/events-webinars'
-      preLoaderRoute: typeof ResourcesEventsWebinarsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/resources/case-studies': {
       id: '/resources/case-studies'
       path: '/resources/case-studies'
       fullPath: '/resources/case-studies'
       preLoaderRoute: typeof ResourcesCaseStudiesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/resources/blogs': {
-      id: '/resources/blogs'
-      path: '/resources/blogs'
-      fullPath: '/resources/blogs'
-      preLoaderRoute: typeof ResourcesBlogsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/microsoft/power-bi': {
@@ -748,6 +740,13 @@ declare module '@tanstack/react-router' {
       path: '/microsoft/power-apps'
       fullPath: '/microsoft/power-apps'
       preLoaderRoute: typeof MicrosoftPowerAppsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/microsoft/microsoft-365': {
+      id: '/microsoft/microsoft-365'
+      path: '/microsoft/microsoft-365'
+      fullPath: '/microsoft/microsoft-365'
+      preLoaderRoute: typeof MicrosoftMicrosoft365RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/microsoft/d365-fo': {
@@ -841,6 +840,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/resources/white-papers/': {
+      id: '/resources/white-papers/'
+      path: '/resources/white-papers'
+      fullPath: '/resources/white-papers/'
+      preLoaderRoute: typeof ResourcesWhitePapersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources/glossary/': {
+      id: '/resources/glossary/'
+      path: '/resources/glossary'
+      fullPath: '/resources/glossary/'
+      preLoaderRoute: typeof ResourcesGlossaryIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources/events-webinars/': {
+      id: '/resources/events-webinars/'
+      path: '/resources/events-webinars'
+      fullPath: '/resources/events-webinars/'
+      preLoaderRoute: typeof ResourcesEventsWebinarsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources/blogs/': {
+      id: '/resources/blogs/'
+      path: '/resources/blogs'
+      fullPath: '/resources/blogs/'
+      preLoaderRoute: typeof ResourcesBlogsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/admin/': {
       id: '/_authenticated/admin/'
       path: '/'
@@ -850,24 +877,24 @@ declare module '@tanstack/react-router' {
     }
     '/resources/white-papers/$slug': {
       id: '/resources/white-papers/$slug'
-      path: '/$slug'
+      path: '/resources/white-papers/$slug'
       fullPath: '/resources/white-papers/$slug'
       preLoaderRoute: typeof ResourcesWhitePapersSlugRouteImport
-      parentRoute: typeof ResourcesWhitePapersRoute
+      parentRoute: typeof rootRouteImport
     }
     '/resources/glossary/$slug': {
       id: '/resources/glossary/$slug'
-      path: '/$slug'
+      path: '/resources/glossary/$slug'
       fullPath: '/resources/glossary/$slug'
       preLoaderRoute: typeof ResourcesGlossarySlugRouteImport
-      parentRoute: typeof ResourcesGlossaryRoute
+      parentRoute: typeof rootRouteImport
     }
     '/resources/events-webinars/$slug': {
       id: '/resources/events-webinars/$slug'
-      path: '/$slug'
+      path: '/resources/events-webinars/$slug'
       fullPath: '/resources/events-webinars/$slug'
       preLoaderRoute: typeof ResourcesEventsWebinarsSlugRouteImport
-      parentRoute: typeof ResourcesEventsWebinarsRoute
+      parentRoute: typeof rootRouteImport
     }
     '/resources/case-studies/$slug': {
       id: '/resources/case-studies/$slug'
@@ -878,37 +905,16 @@ declare module '@tanstack/react-router' {
     }
     '/resources/blogs/$slug': {
       id: '/resources/blogs/$slug'
-      path: '/$slug'
+      path: '/resources/blogs/$slug'
       fullPath: '/resources/blogs/$slug'
       preLoaderRoute: typeof ResourcesBlogsSlugRouteImport
-      parentRoute: typeof ResourcesBlogsRoute
-    }
-    '/_authenticated/admin/white-papers': {
-      id: '/_authenticated/admin/white-papers'
-      path: '/white-papers'
-      fullPath: '/admin/white-papers'
-      preLoaderRoute: typeof AuthenticatedAdminWhitePapersRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin/users': {
       id: '/_authenticated/admin/users'
       path: '/users'
       fullPath: '/admin/users'
       preLoaderRoute: typeof AuthenticatedAdminUsersRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/glossary': {
-      id: '/_authenticated/admin/glossary'
-      path: '/glossary'
-      fullPath: '/admin/glossary'
-      preLoaderRoute: typeof AuthenticatedAdminGlossaryRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/events': {
-      id: '/_authenticated/admin/events'
-      path: '/events'
-      fullPath: '/admin/events'
-      preLoaderRoute: typeof AuthenticatedAdminEventsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/enquiries': {
@@ -918,197 +924,156 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminEnquiriesRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/_authenticated/admin/case-studies': {
-      id: '/_authenticated/admin/case-studies'
-      path: '/case-studies'
-      fullPath: '/admin/case-studies'
-      preLoaderRoute: typeof AuthenticatedAdminCaseStudiesRouteImport
+    '/_authenticated/admin/white-papers/': {
+      id: '/_authenticated/admin/white-papers/'
+      path: '/white-papers'
+      fullPath: '/admin/white-papers/'
+      preLoaderRoute: typeof AuthenticatedAdminWhitePapersIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/_authenticated/admin/blogs': {
-      id: '/_authenticated/admin/blogs'
+    '/_authenticated/admin/glossary/': {
+      id: '/_authenticated/admin/glossary/'
+      path: '/glossary'
+      fullPath: '/admin/glossary/'
+      preLoaderRoute: typeof AuthenticatedAdminGlossaryIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/events/': {
+      id: '/_authenticated/admin/events/'
+      path: '/events'
+      fullPath: '/admin/events/'
+      preLoaderRoute: typeof AuthenticatedAdminEventsIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/case-studies/': {
+      id: '/_authenticated/admin/case-studies/'
+      path: '/case-studies'
+      fullPath: '/admin/case-studies/'
+      preLoaderRoute: typeof AuthenticatedAdminCaseStudiesIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/blogs/': {
+      id: '/_authenticated/admin/blogs/'
       path: '/blogs'
-      fullPath: '/admin/blogs'
-      preLoaderRoute: typeof AuthenticatedAdminBlogsRouteImport
+      fullPath: '/admin/blogs/'
+      preLoaderRoute: typeof AuthenticatedAdminBlogsIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/white-papers/new': {
       id: '/_authenticated/admin/white-papers/new'
-      path: '/new'
+      path: '/white-papers/new'
       fullPath: '/admin/white-papers/new'
       preLoaderRoute: typeof AuthenticatedAdminWhitePapersNewRouteImport
-      parentRoute: typeof AuthenticatedAdminWhitePapersRoute
+      parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/white-papers/$id': {
       id: '/_authenticated/admin/white-papers/$id'
-      path: '/$id'
+      path: '/white-papers/$id'
       fullPath: '/admin/white-papers/$id'
       preLoaderRoute: typeof AuthenticatedAdminWhitePapersIdRouteImport
-      parentRoute: typeof AuthenticatedAdminWhitePapersRoute
+      parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/glossary/new': {
       id: '/_authenticated/admin/glossary/new'
-      path: '/new'
+      path: '/glossary/new'
       fullPath: '/admin/glossary/new'
       preLoaderRoute: typeof AuthenticatedAdminGlossaryNewRouteImport
-      parentRoute: typeof AuthenticatedAdminGlossaryRoute
+      parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/glossary/$id': {
       id: '/_authenticated/admin/glossary/$id'
-      path: '/$id'
+      path: '/glossary/$id'
       fullPath: '/admin/glossary/$id'
       preLoaderRoute: typeof AuthenticatedAdminGlossaryIdRouteImport
-      parentRoute: typeof AuthenticatedAdminGlossaryRoute
+      parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/events/new': {
       id: '/_authenticated/admin/events/new'
-      path: '/new'
+      path: '/events/new'
       fullPath: '/admin/events/new'
       preLoaderRoute: typeof AuthenticatedAdminEventsNewRouteImport
-      parentRoute: typeof AuthenticatedAdminEventsRoute
+      parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/events/$id': {
       id: '/_authenticated/admin/events/$id'
-      path: '/$id'
+      path: '/events/$id'
       fullPath: '/admin/events/$id'
       preLoaderRoute: typeof AuthenticatedAdminEventsIdRouteImport
-      parentRoute: typeof AuthenticatedAdminEventsRoute
+      parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/case-studies/new': {
       id: '/_authenticated/admin/case-studies/new'
-      path: '/new'
+      path: '/case-studies/new'
       fullPath: '/admin/case-studies/new'
       preLoaderRoute: typeof AuthenticatedAdminCaseStudiesNewRouteImport
-      parentRoute: typeof AuthenticatedAdminCaseStudiesRoute
+      parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/case-studies/$id': {
       id: '/_authenticated/admin/case-studies/$id'
-      path: '/$id'
+      path: '/case-studies/$id'
       fullPath: '/admin/case-studies/$id'
       preLoaderRoute: typeof AuthenticatedAdminCaseStudiesIdRouteImport
-      parentRoute: typeof AuthenticatedAdminCaseStudiesRoute
+      parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/blogs/new': {
       id: '/_authenticated/admin/blogs/new'
-      path: '/new'
+      path: '/blogs/new'
       fullPath: '/admin/blogs/new'
       preLoaderRoute: typeof AuthenticatedAdminBlogsNewRouteImport
-      parentRoute: typeof AuthenticatedAdminBlogsRoute
+      parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/blogs/$id': {
       id: '/_authenticated/admin/blogs/$id'
-      path: '/$id'
+      path: '/blogs/$id'
       fullPath: '/admin/blogs/$id'
       preLoaderRoute: typeof AuthenticatedAdminBlogsIdRouteImport
-      parentRoute: typeof AuthenticatedAdminBlogsRoute
+      parentRoute: typeof AuthenticatedAdminRoute
     }
   }
 }
 
-interface AuthenticatedAdminBlogsRouteChildren {
+interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminEnquiriesRoute: typeof AuthenticatedAdminEnquiriesRoute
+  AuthenticatedAdminUsersRoute: typeof AuthenticatedAdminUsersRoute
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
   AuthenticatedAdminBlogsIdRoute: typeof AuthenticatedAdminBlogsIdRoute
   AuthenticatedAdminBlogsNewRoute: typeof AuthenticatedAdminBlogsNewRoute
-}
-
-const AuthenticatedAdminBlogsRouteChildren: AuthenticatedAdminBlogsRouteChildren =
-  {
-    AuthenticatedAdminBlogsIdRoute: AuthenticatedAdminBlogsIdRoute,
-    AuthenticatedAdminBlogsNewRoute: AuthenticatedAdminBlogsNewRoute,
-  }
-
-const AuthenticatedAdminBlogsRouteWithChildren =
-  AuthenticatedAdminBlogsRoute._addFileChildren(
-    AuthenticatedAdminBlogsRouteChildren,
-  )
-
-interface AuthenticatedAdminCaseStudiesRouteChildren {
   AuthenticatedAdminCaseStudiesIdRoute: typeof AuthenticatedAdminCaseStudiesIdRoute
   AuthenticatedAdminCaseStudiesNewRoute: typeof AuthenticatedAdminCaseStudiesNewRoute
-}
-
-const AuthenticatedAdminCaseStudiesRouteChildren: AuthenticatedAdminCaseStudiesRouteChildren =
-  {
-    AuthenticatedAdminCaseStudiesIdRoute: AuthenticatedAdminCaseStudiesIdRoute,
-    AuthenticatedAdminCaseStudiesNewRoute:
-      AuthenticatedAdminCaseStudiesNewRoute,
-  }
-
-const AuthenticatedAdminCaseStudiesRouteWithChildren =
-  AuthenticatedAdminCaseStudiesRoute._addFileChildren(
-    AuthenticatedAdminCaseStudiesRouteChildren,
-  )
-
-interface AuthenticatedAdminEventsRouteChildren {
   AuthenticatedAdminEventsIdRoute: typeof AuthenticatedAdminEventsIdRoute
   AuthenticatedAdminEventsNewRoute: typeof AuthenticatedAdminEventsNewRoute
-}
-
-const AuthenticatedAdminEventsRouteChildren: AuthenticatedAdminEventsRouteChildren =
-  {
-    AuthenticatedAdminEventsIdRoute: AuthenticatedAdminEventsIdRoute,
-    AuthenticatedAdminEventsNewRoute: AuthenticatedAdminEventsNewRoute,
-  }
-
-const AuthenticatedAdminEventsRouteWithChildren =
-  AuthenticatedAdminEventsRoute._addFileChildren(
-    AuthenticatedAdminEventsRouteChildren,
-  )
-
-interface AuthenticatedAdminGlossaryRouteChildren {
   AuthenticatedAdminGlossaryIdRoute: typeof AuthenticatedAdminGlossaryIdRoute
   AuthenticatedAdminGlossaryNewRoute: typeof AuthenticatedAdminGlossaryNewRoute
-}
-
-const AuthenticatedAdminGlossaryRouteChildren: AuthenticatedAdminGlossaryRouteChildren =
-  {
-    AuthenticatedAdminGlossaryIdRoute: AuthenticatedAdminGlossaryIdRoute,
-    AuthenticatedAdminGlossaryNewRoute: AuthenticatedAdminGlossaryNewRoute,
-  }
-
-const AuthenticatedAdminGlossaryRouteWithChildren =
-  AuthenticatedAdminGlossaryRoute._addFileChildren(
-    AuthenticatedAdminGlossaryRouteChildren,
-  )
-
-interface AuthenticatedAdminWhitePapersRouteChildren {
   AuthenticatedAdminWhitePapersIdRoute: typeof AuthenticatedAdminWhitePapersIdRoute
   AuthenticatedAdminWhitePapersNewRoute: typeof AuthenticatedAdminWhitePapersNewRoute
-}
-
-const AuthenticatedAdminWhitePapersRouteChildren: AuthenticatedAdminWhitePapersRouteChildren =
-  {
-    AuthenticatedAdminWhitePapersIdRoute: AuthenticatedAdminWhitePapersIdRoute,
-    AuthenticatedAdminWhitePapersNewRoute:
-      AuthenticatedAdminWhitePapersNewRoute,
-  }
-
-const AuthenticatedAdminWhitePapersRouteWithChildren =
-  AuthenticatedAdminWhitePapersRoute._addFileChildren(
-    AuthenticatedAdminWhitePapersRouteChildren,
-  )
-
-interface AuthenticatedAdminRouteChildren {
-  AuthenticatedAdminBlogsRoute: typeof AuthenticatedAdminBlogsRouteWithChildren
-  AuthenticatedAdminCaseStudiesRoute: typeof AuthenticatedAdminCaseStudiesRouteWithChildren
-  AuthenticatedAdminEnquiriesRoute: typeof AuthenticatedAdminEnquiriesRoute
-  AuthenticatedAdminEventsRoute: typeof AuthenticatedAdminEventsRouteWithChildren
-  AuthenticatedAdminGlossaryRoute: typeof AuthenticatedAdminGlossaryRouteWithChildren
-  AuthenticatedAdminUsersRoute: typeof AuthenticatedAdminUsersRoute
-  AuthenticatedAdminWhitePapersRoute: typeof AuthenticatedAdminWhitePapersRouteWithChildren
-  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+  AuthenticatedAdminBlogsIndexRoute: typeof AuthenticatedAdminBlogsIndexRoute
+  AuthenticatedAdminCaseStudiesIndexRoute: typeof AuthenticatedAdminCaseStudiesIndexRoute
+  AuthenticatedAdminEventsIndexRoute: typeof AuthenticatedAdminEventsIndexRoute
+  AuthenticatedAdminGlossaryIndexRoute: typeof AuthenticatedAdminGlossaryIndexRoute
+  AuthenticatedAdminWhitePapersIndexRoute: typeof AuthenticatedAdminWhitePapersIndexRoute
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
-  AuthenticatedAdminBlogsRoute: AuthenticatedAdminBlogsRouteWithChildren,
-  AuthenticatedAdminCaseStudiesRoute:
-    AuthenticatedAdminCaseStudiesRouteWithChildren,
   AuthenticatedAdminEnquiriesRoute: AuthenticatedAdminEnquiriesRoute,
-  AuthenticatedAdminEventsRoute: AuthenticatedAdminEventsRouteWithChildren,
-  AuthenticatedAdminGlossaryRoute: AuthenticatedAdminGlossaryRouteWithChildren,
   AuthenticatedAdminUsersRoute: AuthenticatedAdminUsersRoute,
-  AuthenticatedAdminWhitePapersRoute:
-    AuthenticatedAdminWhitePapersRouteWithChildren,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+  AuthenticatedAdminBlogsIdRoute: AuthenticatedAdminBlogsIdRoute,
+  AuthenticatedAdminBlogsNewRoute: AuthenticatedAdminBlogsNewRoute,
+  AuthenticatedAdminCaseStudiesIdRoute: AuthenticatedAdminCaseStudiesIdRoute,
+  AuthenticatedAdminCaseStudiesNewRoute: AuthenticatedAdminCaseStudiesNewRoute,
+  AuthenticatedAdminEventsIdRoute: AuthenticatedAdminEventsIdRoute,
+  AuthenticatedAdminEventsNewRoute: AuthenticatedAdminEventsNewRoute,
+  AuthenticatedAdminGlossaryIdRoute: AuthenticatedAdminGlossaryIdRoute,
+  AuthenticatedAdminGlossaryNewRoute: AuthenticatedAdminGlossaryNewRoute,
+  AuthenticatedAdminWhitePapersIdRoute: AuthenticatedAdminWhitePapersIdRoute,
+  AuthenticatedAdminWhitePapersNewRoute: AuthenticatedAdminWhitePapersNewRoute,
+  AuthenticatedAdminBlogsIndexRoute: AuthenticatedAdminBlogsIndexRoute,
+  AuthenticatedAdminCaseStudiesIndexRoute:
+    AuthenticatedAdminCaseStudiesIndexRoute,
+  AuthenticatedAdminEventsIndexRoute: AuthenticatedAdminEventsIndexRoute,
+  AuthenticatedAdminGlossaryIndexRoute: AuthenticatedAdminGlossaryIndexRoute,
+  AuthenticatedAdminWhitePapersIndexRoute:
+    AuthenticatedAdminWhitePapersIndexRoute,
 }
 
 const AuthenticatedAdminRouteWithChildren =
@@ -1125,18 +1090,6 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
-interface ResourcesBlogsRouteChildren {
-  ResourcesBlogsSlugRoute: typeof ResourcesBlogsSlugRoute
-}
-
-const ResourcesBlogsRouteChildren: ResourcesBlogsRouteChildren = {
-  ResourcesBlogsSlugRoute: ResourcesBlogsSlugRoute,
-}
-
-const ResourcesBlogsRouteWithChildren = ResourcesBlogsRoute._addFileChildren(
-  ResourcesBlogsRouteChildren,
-)
-
 interface ResourcesCaseStudiesRouteChildren {
   ResourcesCaseStudiesSlugRoute: typeof ResourcesCaseStudiesSlugRoute
 }
@@ -1147,42 +1100,6 @@ const ResourcesCaseStudiesRouteChildren: ResourcesCaseStudiesRouteChildren = {
 
 const ResourcesCaseStudiesRouteWithChildren =
   ResourcesCaseStudiesRoute._addFileChildren(ResourcesCaseStudiesRouteChildren)
-
-interface ResourcesEventsWebinarsRouteChildren {
-  ResourcesEventsWebinarsSlugRoute: typeof ResourcesEventsWebinarsSlugRoute
-}
-
-const ResourcesEventsWebinarsRouteChildren: ResourcesEventsWebinarsRouteChildren =
-  {
-    ResourcesEventsWebinarsSlugRoute: ResourcesEventsWebinarsSlugRoute,
-  }
-
-const ResourcesEventsWebinarsRouteWithChildren =
-  ResourcesEventsWebinarsRoute._addFileChildren(
-    ResourcesEventsWebinarsRouteChildren,
-  )
-
-interface ResourcesGlossaryRouteChildren {
-  ResourcesGlossarySlugRoute: typeof ResourcesGlossarySlugRoute
-}
-
-const ResourcesGlossaryRouteChildren: ResourcesGlossaryRouteChildren = {
-  ResourcesGlossarySlugRoute: ResourcesGlossarySlugRoute,
-}
-
-const ResourcesGlossaryRouteWithChildren =
-  ResourcesGlossaryRoute._addFileChildren(ResourcesGlossaryRouteChildren)
-
-interface ResourcesWhitePapersRouteChildren {
-  ResourcesWhitePapersSlugRoute: typeof ResourcesWhitePapersSlugRoute
-}
-
-const ResourcesWhitePapersRouteChildren: ResourcesWhitePapersRouteChildren = {
-  ResourcesWhitePapersSlugRoute: ResourcesWhitePapersSlugRoute,
-}
-
-const ResourcesWhitePapersRouteWithChildren =
-  ResourcesWhitePapersRoute._addFileChildren(ResourcesWhitePapersRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -1203,13 +1120,18 @@ const rootRouteChildren: RootRouteChildren = {
   MicrosoftD365BcRoute: MicrosoftD365BcRoute,
   MicrosoftD365CrmRoute: MicrosoftD365CrmRoute,
   MicrosoftD365FoRoute: MicrosoftD365FoRoute,
+  MicrosoftMicrosoft365Route: MicrosoftMicrosoft365Route,
   MicrosoftPowerAppsRoute: MicrosoftPowerAppsRoute,
   MicrosoftPowerBiRoute: MicrosoftPowerBiRoute,
-  ResourcesBlogsRoute: ResourcesBlogsRouteWithChildren,
   ResourcesCaseStudiesRoute: ResourcesCaseStudiesRouteWithChildren,
-  ResourcesEventsWebinarsRoute: ResourcesEventsWebinarsRouteWithChildren,
-  ResourcesGlossaryRoute: ResourcesGlossaryRouteWithChildren,
-  ResourcesWhitePapersRoute: ResourcesWhitePapersRouteWithChildren,
+  ResourcesBlogsSlugRoute: ResourcesBlogsSlugRoute,
+  ResourcesEventsWebinarsSlugRoute: ResourcesEventsWebinarsSlugRoute,
+  ResourcesGlossarySlugRoute: ResourcesGlossarySlugRoute,
+  ResourcesWhitePapersSlugRoute: ResourcesWhitePapersSlugRoute,
+  ResourcesBlogsIndexRoute: ResourcesBlogsIndexRoute,
+  ResourcesEventsWebinarsIndexRoute: ResourcesEventsWebinarsIndexRoute,
+  ResourcesGlossaryIndexRoute: ResourcesGlossaryIndexRoute,
+  ResourcesWhitePapersIndexRoute: ResourcesWhitePapersIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

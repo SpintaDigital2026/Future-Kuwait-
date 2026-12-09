@@ -35,3 +35,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Built WordPress theme package (rebuild from wordpress/fcc)
+wordpress/fcc-theme.zip
+
+# Local archives and Supabase CLI state (may contain secrets)
+/.zip
+supabase/.temp/

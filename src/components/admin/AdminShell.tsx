@@ -1,17 +1,44 @@
 import { Link, Outlet, useRouter } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { LayoutDashboard, FileText, LogOut, BookOpen, Newspaper, CalendarDays, FileDown, BookA, Users, Inbox } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { checkIsAdmin } from "@/lib/case-studies.functions";
 
 export function AdminShell() {
   const router = useRouter();
   const qc = useQueryClient();
+  const checkAdmin = useServerFn(checkIsAdmin);
+  const access = useQuery({ queryKey: ["admin", "access"], queryFn: () => checkAdmin() });
 
   async function signOut() {
     await qc.cancelQueries();
     qc.clear();
     await supabase.auth.signOut();
     router.navigate({ to: "/auth", replace: true });
+  }
+
+  if (access.isLoading) {
+    return <div className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">Checking access…</div>;
+  }
+
+  if (!access.data?.isAdmin) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-muted/30 px-4">
+        <div className="w-full max-w-sm rounded-lg border bg-background p-6 text-center shadow-sm">
+          <h1 className="text-xl font-semibold">No admin access</h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Your account is signed in but is not an admin. Ask an existing admin to grant you access.
+          </p>
+          <button
+            onClick={signOut}
+            className="mt-5 inline-flex items-center gap-2 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+          >
+            <LogOut className="h-4 w-4" /> Sign out
+          </button>
+        </div>
+      </div>
+    );
   }
 
   return (

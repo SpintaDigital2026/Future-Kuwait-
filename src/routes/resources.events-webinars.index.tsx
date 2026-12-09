@@ -5,7 +5,7 @@ import { listPublishedEvents } from "@/lib/events.functions";
 import { Calendar, MapPin, Video } from "lucide-react";
 import eventsAsset from "@/assets/client-2026/events-webinars-01.jpg.asset.json";
 
-export const Route = createFileRoute("/resources/events-webinars")({
+export const Route = createFileRoute("/resources/events-webinars/")({
   head: () => ({
     meta: [
       { title: "Events & Webinars — FCC" },

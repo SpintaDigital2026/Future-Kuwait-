@@ -6,7 +6,7 @@ import { listPublishedGlossary } from "@/lib/glossary.functions";
 import { Search } from "lucide-react";
 import glossaryAsset from "@/assets/client-2026/glossary-01.jpg.asset.json";
 
-export const Route = createFileRoute("/resources/glossary")({
+export const Route = createFileRoute("/resources/glossary/")({
   head: () => ({
     meta: [
       { title: "Glossary — FCC" },

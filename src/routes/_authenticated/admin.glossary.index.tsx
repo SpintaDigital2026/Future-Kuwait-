@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { deleteGlossaryTerm, listAllGlossary } from "@/lib/glossary.functions";
 import { Pencil, Plus, Trash2 } from "lucide-react";
 
-export const Route = createFileRoute("/_authenticated/admin/glossary")({
+export const Route = createFileRoute("/_authenticated/admin/glossary/")({
   component: List,
 });
 

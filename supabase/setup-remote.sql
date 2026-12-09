@@ -494,3 +494,8 @@ $$;
 REVOKE ALL ON FUNCTION public.list_booked_contact_slots() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.list_booked_contact_slots() TO anon, authenticated;
 
+-- 20261028120000_resources_bucket.sql
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('resources', 'resources', false)
+ON CONFLICT (id) DO NOTHING;
+

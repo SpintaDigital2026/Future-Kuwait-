@@ -22,7 +22,7 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Leave a message, book a call, or WhatsApp FCC. Enquiries go to inquiry@fcc-solutions.co.uk.",
+          "Leave a message, book a call or chat on WhatsApp to speak to an FCC expert.",
       },
     ],
   }),

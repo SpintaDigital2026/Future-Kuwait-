@@ -40,6 +40,8 @@ async function notifyInbox(
 ) {
   const key = process.env.RESEND_API_KEY;
   if (!key) return { ok: false as const, error: "Email sending is not configured." };
+  const configuredFrom = process.env.CONTACT_FROM_EMAIL || "FCC <onboarding@resend.dev>";
+  const fromAddress = configuredFrom.match(/<([^>]+)>/)?.[1] ?? configuredFrom.trim();
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
@@ -47,7 +49,7 @@ async function notifyInbox(
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from: fromName ? `${fromName} <onboarding@resend.dev>` : process.env.CONTACT_FROM_EMAIL || "FCC <onboarding@resend.dev>",
+      from: fromName ? `${fromName.replace(/[<>",]/g, "")} <${fromAddress}>` : configuredFrom,
       to: [to],
       reply_to: replyTo,
       subject,
@@ -163,7 +165,10 @@ export const submitContactEnquiry = createServerFn({ method: "POST" })
           await removal.eq("message", data.message);
         }
       }
-      throw new Error(sent.error || `The message could not be emailed to ${inbox}.`);
+      console.error("[contact] email delivery failed:", sent.error);
+      throw new Error(
+        `Sorry, we couldn't send your ${booking ? "booking" : "message"} right now. Please email ${inbox} directly or try again later.`,
+      );
     }
 
     return { ok: true as const, inbox, emailed: sent.ok, subject, text };

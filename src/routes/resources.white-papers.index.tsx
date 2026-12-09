@@ -5,7 +5,7 @@ import { listPublishedWhitePapers } from "@/lib/white-papers.functions";
 import { Lock } from "lucide-react";
 import whitePapersAsset from "@/assets/client-2026/white-papers.jpg.asset.json";
 
-export const Route = createFileRoute("/resources/white-papers")({
+export const Route = createFileRoute("/resources/white-papers/")({
   head: () => ({
     meta: [
       { title: "White Papers — FCC" },
