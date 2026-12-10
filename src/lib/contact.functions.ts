@@ -2,13 +2,14 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
+import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, serviceRoleKey } from "@/integrations/supabase/config";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { bookingCalendarLinks, bookingIcs, CONTACT_EMAIL } from "./contact";
 
 function publicClient() {
   return createClient<Database>(
-    process.env.SUPABASE_URL!,
-    process.env.SUPABASE_PUBLISHABLE_KEY!,
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY,
     { auth: { storage: undefined, persistSession: false, autoRefreshToken: false } },
   );
 }
@@ -153,9 +154,9 @@ export const submitContactEnquiry = createServerFn({ method: "POST" })
       error: err instanceof Error ? err.message : "Email failed",
     }));
     if (!sent.ok) {
-      const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
+      const key = serviceRoleKey();
       if (key) {
-        const admin = createClient<Database>(process.env.SUPABASE_URL!, key, {
+        const admin = createClient<Database>(SUPABASE_URL, key, {
           auth: { storage: undefined, persistSession: false, autoRefreshToken: false },
         });
         const removal = admin.from("contact_enquiries").delete().eq("kind", data.kind).eq("email", data.email);
